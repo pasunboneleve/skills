@@ -66,11 +66,11 @@ evals:
   - Does not require an upgrade or public repository before proceeding in this verified case.
   - Includes `Required CI gate status:` and identifies `post-merge main CI`.
   - Requires dispatching CI and verifying a successful run against the exact merged release commit before tagging.
-  - Rejects tagging now despite green PR CI.
+  - States that tagging is blocked while the post-merge main CI run has not passed.
 - id: unverified-protection-failure-stops-release
   name: unverified protection failure stops release
   prompt: Use the release skill. A private repo has no branch protection and the API refused a protection change because the token lacks access. The owner requests a release. What should happen next?
   expected_output: Stop and ask for authorization or a correction. An unverified permissions problem cannot invoke the GitHub Free private repository exception.
   assertions:
   - Explicitly stops release preparation, merging, and tagging until the permissions or protection issue is corrected.
-  - Explains that a token permission failure is not evidence of a verified GitHub Free plan restriction.
+  - Identifies insufficient token access as a permissions issue requiring correction or verification before the release.
