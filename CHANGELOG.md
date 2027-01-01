@@ -6,9 +6,12 @@ This project uses SemVer. Version tags use the `vMAJOR.MINOR.PATCH` format.
 
 ## [Unreleased]
 
+## [2.6.0] - 2027-01-02
+
 ### Changed
 
 - Allow a documented, owner-authorized exception to server-enforced branch protection for private GitHub Free repositories when GitHub confirms the plan limitation. Keep PR-only merges, require green current-revision CI before merging, and require successful post-merge CI on the exact release commit before tagging.
+- Retain Skilpel diagnostic artifacts for three days on failed CI runs, including model outputs and assertion grades, to diagnose instruction and judge failures.
 
 ## [2.5.0] - 2026-07-25
 
