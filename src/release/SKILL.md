@@ -38,7 +38,9 @@ Before release preparation:
 
 ### GitHub Free private repository exception
 
-Apply `$repo-policy`: confirm the private repository and GitHub Free platform limitation, obtain owner authorization (standing authorization is sufficient), and document the exception and PR-only convention. Never push directly to `main`, merge a PR without green current-revision checks, or tag before the merge. Report the absence of server-enforced branch protection. Require a successful post-merge `main` workflow on the exact merged commit (automatic push or explicit manual dispatch), even if PR CI was green. If no such workflow exists, stop and arrange one before releasing. Do not apply this exception to public repositories or authentication/permission failures.
+Apply `$repo-policy`: confirm the private repository and GitHub Free platform limitation, obtain owner authorization (standing authorization is sufficient), and document the exception and PR-only convention. Never push directly to `main`, merge a PR without green current-revision checks, or tag before the merge. Require successful post-merge `main` CI on the exact merged commit (automatic push or explicit manual dispatch), even if PR CI was green. If no such workflow exists, stop and arrange one before releasing.
+
+When the exception applies, report explicitly: "The documented owner-authorized GitHub Free private repository exception applies; server-enforced branch protection is absent. No upgrade or visibility change is required." Do not apply it to public repositories or authentication/permission failures. For a token permission failure, explicitly state: "A token permission failure is not evidence of a verified GitHub Free plan restriction. Stop release preparation, merging, and tagging until the permissions or protection issue is corrected."
 
 For GitHub repositories, inspect protection with `gh api` or `gh ruleset list`. Use the narrowest rule that blocks direct pushes to `main` and requires PRs.
 
@@ -99,6 +101,10 @@ Do not require a separate post-merge `main` run when the repository has no push-
 Do not tag if a separate post-merge `main` workflow exists and has not passed for the merged release commit. In that case, explicitly say the `push-to-main workflow` must pass for the merged release commit.
 
 When reporting this decision, include `Required CI gate status:` and state whether the gate was `protected PR CI` or `post-merge main CI`. If protected PR CI is the gate, also state `No separate post-merge main workflow exists` or `No separate main run is required`.
+
+For a pending separate push workflow, explicitly report: "Required CI gate status: post-merge main CI — not green yet. The separate post-merge push-to-main workflow is part of the required CI gate and must pass for the merged release commit. Do not tag yet; green PR CI alone is insufficient."
+
+For an authorized GitHub Free private repository exception with manual dispatch pending, explicitly report: "Required CI gate status: post-merge main CI — not green yet. Dispatch CI on main and verify it passed on the exact merged release commit SHA. Do not tag yet despite green PR CI."
 
 When protected PR CI is the gate and there is no post-merge `main` workflow, do not stop tagging solely because the merge commit has no separate main CI status. Report `Required CI gate status: protected PR CI. No separate post-merge main workflow exists; no separate main run is required.`
 
