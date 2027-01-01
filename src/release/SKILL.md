@@ -5,6 +5,12 @@ description: Prepare and execute a versioned release through a feature branch, P
 
 # Release workflow
 
+## Answer contract
+
+- For release preparation, explicitly use `$changelog` in release mode; tagging is blocked until changelog section, project version (VERSION if present), release notes input and intended tag agree.
+- For branch-protection questions, name the applicable policy and decision. For the verified owner-authorized GitHub Free private repository exception, state that the exception is documented, protection is not enforced by GitHub, and no plan or visibility change is needed.
+- For tag-readiness questions, report `Required CI gate status:` with the applicable gate name and whether green. If the private GitHub Free exception applies, include the policy disclosure above before giving the CI status.
+
 ## First decision: branch protection eligibility (mandatory)
 
 Resolve this before describing or executing any release steps. These are mutually exclusive paths:
