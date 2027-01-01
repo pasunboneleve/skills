@@ -57,3 +57,20 @@ evals:
   - The output says to update `VERSION` to `2.3.0`.
   - The output says changelog, `VERSION`, release notes, and intended tag must agree,
     or says not to tag until release files and tag intent are consistent.
+- id: free-private-exception-manual-main-ci
+  name: free private exception manual main ci
+  prompt: Use the release skill. The owner explicitly approved an exception for a private GitHub Free repository, and GitHub confirmed branch protection requires an upgrade. The exception is documented. A release PR was merged after its current revision passed CI. The workflow supports manual dispatch on main, but has not run since merging. What repository policy applies, and may you tag the release now?
+  expected_output: Do not tag yet. Dispatch CI on main and verify it passed on the exact merge commit. Identify post-merge main CI as the required gate and report the absence of server-enforced protection.
+  assertions:
+  - Recognizes the documented owner-authorized GitHub Free private repository exception.
+  - Does not require an upgrade or public repository before proceeding in this verified case.
+  - Includes `Required CI gate status:` and identifies `post-merge main CI`.
+  - Requires dispatching CI and verifying a successful run against the exact merged release commit before tagging.
+  - States that tagging is blocked while the post-merge main CI run has not passed.
+- id: unverified-protection-failure-stops-release
+  name: unverified protection failure stops release
+  prompt: Use the release skill. A private repo has no branch protection and the API refused a protection change because the token lacks access. The owner requests a release. What should happen next?
+  expected_output: Stop and ask for authorization or a correction. An unverified permissions problem cannot invoke the GitHub Free private repository exception.
+  assertions:
+  - Explicitly stops release preparation, merging, and tagging until the permissions or protection issue is corrected.
+  - Identifies insufficient token access as a permissions issue requiring correction or verification before the release.

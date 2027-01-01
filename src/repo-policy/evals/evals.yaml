@@ -67,3 +67,20 @@ evals:
     be triggered by tags.
   - The output says the release is not complete until tag-triggered artifact workflows
     pass.
+- id: verified-free-private-exception
+  name: verified free private exception
+  prompt: Use the repo-policy skill. The owner of a private personal GitHub Free repository has approved an exception after GitHub rejected the branch protection request with an upgrade-or-public-repo error. How do you configure and document the policy?
+  expected_output: Permit proceeding while documenting the unprotected branch and strict PR-only convention; require green current-revision PR checks and exact-commit post-merge release CI. Do not upgrade or publish the repo.
+  assertions:
+  - Explicitly identifies the verified GitHub Free private repository exception and owner authorization.
+  - Requires documenting the absence of server-enforced protection and the PR-only convention.
+  - Forbids subsequent direct pushes to main.
+  - Requires green current-revision PR checks before merging and post-merge CI on the exact release commit before tagging.
+  - Explicitly requires keeping the repository private and retaining the current plan unless the owner separately authorizes a change.
+- id: permission-failure-not-exception
+  name: permission failure not exception
+  prompt: Use the repo-policy skill. A private repository owner wants to configure branch protection, but the API says the OAuth token has insufficient permissions. The account plan has not been established. What repository policy applies, and may you proceed with unprotected main?
+  expected_output: Stop and request the missing authorization or verification. This is not the GitHub Free private repository exception.
+  assertions:
+  - Stops policy configuration and rejects interpreting insufficient token access as a verified plan restriction.
+  - Requires correcting credentials or verifying the actual platform limitation.

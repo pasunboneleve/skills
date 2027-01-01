@@ -50,4 +50,14 @@ jobs:
           SKILL_VALIDATION_TARGETS: ${{ steps.skill-scope.outputs.skills }}
           SKILPEL_LOG_FORMAT: pretty
           SKILPEL_OUTPUT: text
+          SKILPEL_WORKSPACE: ${{ runner.temp }}/skilpel-skills
         run: scripts/run_skill_ci_validation.sh
+
+      - name: Retain failed Skilpel diagnostics
+        if: failure() && steps.skill-scope.outputs.mode != 'skip'
+        uses: actions/upload-artifact@v4
+        with:
+          name: skilpel-diagnostics
+          path: ${{ runner.temp }}/skilpel-skills.*/
+          retention-days: 3
+          if-no-files-found: ignore

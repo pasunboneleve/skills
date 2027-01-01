@@ -37,6 +37,14 @@ Use focused validation for changed skills:
 direnv exec . bash scripts/validate_skills.sh change-friendly-architecture
 ```
 
+When GitHub Actions fails a Skilpel run, download `skilpel-diagnostics` from the
+failed run's Artifacts section (retained for three days). Inspect each eval's
+`with_skill/output.json` and `with_skill/grading.json`, and compare the
+`without_skill` results. The archive also includes the run summary and timing.
+Only eval outputs are uploaded, not credentials. Correct the instruction or
+an inaccurate assertion based on that evidence; do not lower the validation
+gates to make a PR pass.
+
 Run full validation only when shared scripts, CI, or cross-cutting skill infrastructure changes.
 
 For script changes, also run:
