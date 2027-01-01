@@ -5,6 +5,21 @@ description: Prepare and execute a versioned release through a feature branch, P
 
 # Release workflow
 
+## First decision: branch protection eligibility (mandatory)
+
+Resolve this before describing or executing any release steps. These are mutually exclusive paths:
+
+| Observed state | Decision |
+| --- | --- |
+| Branch protection or an equivalent ruleset blocks direct pushes | Proceed with the protected release workflow. |
+| API reports insufficient token access, missing permissions, authentication error, or an unverified plan | **STOP.** Ask to correct permissions or verify protection. Do not prepare, merge, or tag. A token permission failure is NOT evidence of a GitHub Free plan restriction. Owner consent alone cannot cure this failure. |
+| GitHub explicitly confirms plan-based protection unavailability for a private GitHub Free repository AND the owner authorizes and documents it | Proceed under the GitHub Free private repository exception. Before merging require green current-revision PR CI; before tagging require green post-merge main CI on the exact merge SHA. |
+| Any other unprotected branch | Protect it first or stop. |
+
+When answering any question about the verified exception, even a yes/no tagging question, explicitly identify the owner-authorized documented GitHub Free private repository exception, state that server-enforced protection is absent, and explain that no upgrade or public visibility is required. This policy-status disclosure is required in addition to the CI-gate decision.
+
+For a token access error, answer only with the stop decision and required correction; do not provide a contingent release procedure or suggest the private-repository exception.
+
 ## Hard rules
 
 - Prepare release changes on a feature branch, never on `main`.
