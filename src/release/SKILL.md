@@ -10,7 +10,7 @@ description: Prepare and execute a versioned release through a feature branch, P
 - Prepare release changes on a feature branch, never on `main`.
 - Do not push a branch, merge a PR, or push a tag unless the user explicitly asks to execute the release.
 - Do not push directly to `main`.
-- Ensure the remote protects `main` from direct pushes before release work starts.
+- Ensure the remote protects `main` from direct pushes before release work starts, unless the documented GitHub Free private repository exception below applies.
 - Never merge if a release assumption is false.
 - Never merge a PR unless CI is green.
 - Never tag until the release PR is merged and the repository's required CI gate is green.
@@ -34,7 +34,11 @@ Before release preparation:
 2. Check whether remote `main` rejects direct pushes through branch protection or a ruleset.
 3. If `main` is not protected, protect it before continuing.
 4. Require pull requests and current CI checks before merge when the platform supports them.
-5. Stop if credentials, permissions, or platform support prevent the check or correction.
+5. Stop if credentials, permissions, or platform support prevent the check or correction, except for the verified and owner-authorized GitHub Free private repository exception.
+
+### GitHub Free private repository exception
+
+Apply `$repo-policy`: confirm the private repository and GitHub Free platform limitation, obtain owner authorization (standing authorization is sufficient), and document the exception and PR-only convention. Never push directly to `main`, merge a PR without green current-revision checks, or tag before the merge. Report the absence of server-enforced branch protection. Require a successful post-merge `main` workflow on the exact merged commit (automatic push or explicit manual dispatch), even if PR CI was green. If no such workflow exists, stop and arrange one before releasing. Do not apply this exception to public repositories or authentication/permission failures.
 
 For GitHub repositories, inspect protection with `gh api` or `gh ruleset list`. Use the narrowest rule that blocks direct pushes to `main` and requires PRs.
 
@@ -88,7 +92,7 @@ If no tag-triggered release workflow exists, treat the project as tag-only. Do n
 Treat the repository's required CI gate as green when one of these is true:
 
 - A protected branch requires PR checks, the release PR merged through that protection, and the required PR checks passed.
-- A post-merge workflow runs on `main` and the run for the merged release commit passed.
+- A post-merge workflow runs on `main` and the run for the merged release commit passed (automatic push or manual dispatch). Under the GitHub Free private repository exception this gate is mandatory, in addition to green PR checks before merge.
 
 Do not require a separate post-merge `main` run when the repository has no push-to-main workflow or manual dispatch for the relevant validation. In that case, record that the protected PR check was the CI gate and that no separate main workflow exists.
 
@@ -115,7 +119,7 @@ After selected local validation passes:
 7. Verify `main` points at the merged release commit.
 8. Determine the required CI gate:
    - If branch protection required the passing PR check and no separate post-merge `main` workflow exists, treat the protected green PR check as the release CI gate.
-   - If a separate post-merge `main` workflow exists, wait for that workflow on the merged release commit.
+   - If a separate post-merge `main` workflow exists, wait for that workflow on the merged release commit. Under the GitHub Free private repository exception, trigger the configured manual workflow if necessary and verify its head SHA equals the merged release commit.
 9. If the required CI gate is not green, do not tag.
 
 ## Tag and release flow
@@ -145,7 +149,7 @@ For artifact releases, verify every workflow triggered by the tag. Do not assume
 Stop and prompt the user if:
 
 - branch creation is ambiguous
-- remote `main` is not protected and cannot be protected
+- remote `main` is not protected and cannot be protected, unless the verified owner-authorized GitHub Free private repository exception applies
 - version is missing
 - version is not SemVer
 - changelog `[Unreleased]` entries are missing for changes being released
@@ -168,7 +172,7 @@ Report:
 
 - release version
 - branch name
-- main protection status or correction
+- main protection status or correction, including any documented GitHub Free private repository exception
 - PR link or identifier
 - PR CI status
 - required CI gate status, including whether it was protected PR CI or post-merge main CI

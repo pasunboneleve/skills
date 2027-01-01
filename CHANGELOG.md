@@ -6,6 +6,10 @@ This project uses SemVer. Version tags use the `vMAJOR.MINOR.PATCH` format.
 
 ## [Unreleased]
 
+### Changed
+
+- Allow a documented, owner-authorized exception to server-enforced branch protection for private GitHub Free repositories when GitHub confirms the plan limitation. Keep PR-only merges, require green current-revision CI before merging, and require successful post-merge CI on the exact release commit before tagging.
+
 ## [2.5.0] - 2026-07-25
 
 ### Added

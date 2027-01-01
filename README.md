@@ -41,8 +41,8 @@ Shared coding-agent skills used from `~/.codex/skills`, `~/.claude/skills`, and 
 - [`kata`](src/kata/SKILL.md): keeps Kata issues searched, assigned, updated with evidence, and closed when verified.
 - [`markdown`](src/markdown/SKILL.md): edits Markdown with useful Unicode, including box-drawing directory trees.
 - [`pull-request`](src/pull-request/SKILL.md): prepares GitHub PRs and handles review-thread replies, resolutions, and linked external references.
-- [`release`](src/release/SKILL.md): releases through protected main, PR CI, merged release commits, tags, and release workflows.
-- [`repo-policy`](src/repo-policy/SKILL.md): configures GitHub repository policies for protected main, PR merges, CI gates, and artifact releases.
+- [`release`](src/release/SKILL.md): releases through protected main (or the documented GitHub Free private repository exception), PR CI, merged release commits, tags, and release workflows.
+- [`repo-policy`](src/repo-policy/SKILL.md): configures GitHub repository policies for protected main, the GitHub Free private repository exception, PR merges, CI gates, and artifact releases.
 - [`roborev-kata-workflow`](src/roborev-kata-workflow/SKILL.md): coordinates Kata task tracking with bounded, advisory Roborev review and configured external review providers.
 - [`shell-script`](src/shell-script/SKILL.md): requires strict shell mode for shell scripts and automation wrappers.
 - [`skill-project`](src/skill-project/SKILL.md): scaffolds standalone skill-set repositories with shared validation, linking, eval, and agent metadata conventions.
