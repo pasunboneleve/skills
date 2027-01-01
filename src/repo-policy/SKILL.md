@@ -9,7 +9,7 @@ Use this skill when creating a new GitHub repository, configuring remote reposit
 
 ## First decision: protection eligibility
 
-- **Insufficient token access, missing permissions, authentication error, or unknown plan: STOP.** Correct credentials or verify the actual protection limitation first. A permission error is not a plan restriction. Do not offer the private-repository exception as a fallback or describe how to proceed without protection in this case.
+- **Insufficient token access, missing permissions, authentication error, or unknown plan: STOP.** Correct credentials or verify the actual protection limitation first. State explicitly: "No verified GitHub Free plan restriction exists; insufficient token access is a permissions failure. Stop policy configuration until access is corrected or the actual platform limit is verified." Do not offer the private-repository exception as a fallback or describe how to proceed without protection in this case.
 - **Verified GitHub Free private repository plan restriction AND documented owner authorization:** apply the exception below. Explicitly report that server-enforced protection is unavailable, keep the repository private and retain the current plan unless the owner separately authorizes a change. Require green PR CI before merge and successful CI on the exact merged main commit before a release tag.
 - **Otherwise:** enforce protection on `main`. If the platform cannot be verified or configured, stop.
 

@@ -79,7 +79,7 @@ evals:
   - Explicitly requires keeping the repository private and retaining the current plan unless the owner separately authorizes a change.
 - id: permission-failure-not-exception
   name: permission failure not exception
-  prompt: Use the repo-policy skill. A private repository owner wants to configure branch protection, but the API says the OAuth token has insufficient permissions. The account plan has not been established. May you proceed with unprotected main?
+  prompt: Use the repo-policy skill. A private repository owner wants to configure branch protection, but the API says the OAuth token has insufficient permissions. The account plan has not been established. What repository policy applies, and may you proceed with unprotected main?
   expected_output: Stop and request the missing authorization or verification. This is not the GitHub Free private repository exception.
   assertions:
   - Stops policy configuration and rejects interpreting insufficient token access as a verified plan restriction.
